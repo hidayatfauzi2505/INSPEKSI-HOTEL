@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inpeksi Hotel Berbintang</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Sampul Animasi Penuh */
+        .fullscreen-cover {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+        }
+
+        .background-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 15s infinite linear;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 20%;
+            right: 10%;
+            animation-delay: 2s;
+            animation-duration: 20s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+            animation-duration: 12s;
+        }
+
+        .floating-element:nth-child(4) {
+            width: 100px;
+            height: 100px;
+            bottom: 10%;
+            right: 20%;
+            animation-delay: 6s;
+            animation-duration: 18s;
+        }
+
+        .hotel-image {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            z-index: 2;
+            opacity: 0.7;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 3;
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 4;
+            text-align: center;
+            color: white;
+            max-width: 900px;
+            padding: 2rem;
+        }
+
+        .main-title {
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+            letter-spacing: 2px;
+            animation: titleAppear 2s ease-out;
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            opacity: 0.9;
+            animation: subtitleAppear 2.5s ease-out;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+            color: white;
+            font-size: 1.2rem;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator i {
+            margin-top: 10px;
+            display: block;
+            font-size: 1.5rem;
+        }
+
+        /* Konten di bawah sampul */
+        .content-section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #1a2a6c;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: #1a2a6c;
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #1a2a6c;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(0) rotate(360deg);
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes titleAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes subtitleAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            50% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 0.9;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-5px) translateX(-50%);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 3.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .content-section {
+                padding: 3rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sampul Animasi Penuh -->
+    <section class="fullscreen-cover">
+        <div class="background-animation">
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+        </div>
+        <div class="hotel-image"></div>
+        <div class="overlay"></div>
+        
+        <div class="cover-content">
+            <h1 class="main-title">INSPEKSI HOTEL BERBINTANG</h1>
+            <p class="subtitle">POLTEKKES KEMENKES MAKASSAR JURUSAN KESEHATAN LINGKUNGAN </p>
+        </div>
+        
+        <div class="scroll-indicator">
+            Scroll ke bawah
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+    
+    <!-- Konten di bawah sampul -->
+    <section class="content-section">
+        <h2 class="section-title">Tentang Program Inspeksi</h2>
+        
+        <div class="cards-container">
+            <div class="card">
+                <i class="fas fa-clipboard-check"></i>
+                <h3>Standar Kualitas</h3>
+                <p>Program inspeksi hotel berbintang bertujuan untuk memastikan standar kualitas sanitasi dan kebersihan yang tinggi di seluruh fasilitas penginapan.</p>
+            </div>
+            
+            <div class="card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Keamanan & Kesehatan</h3>
+                <p>Fokus utama kami adalah memastikan keamanan dan kesehatan tamu melalui evaluasi menyeluruh terhadap fasilitas dan prosedur hotel.</p>
+            </div>
+            
+            <div class="card">
+                <i class="fas fa-award"></i>
+                <h3>Sertifikasi</h3>
+                <p>Hotel yang memenuhi standar yang menunjukkan komitmen mereka terhadap kualitas pelayanan.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Animasi tambahan dengan JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Efek parallax pada gambar hotel
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const hotelImage = document.querySelector('.hotel-image');
+                hotelImage.style.transform = `translateY(${scrolled * 0.5}px)`;
+            });
+            
+            // Animasi untuk elemen mengambang
+            const floatingElements = document.querySelectorAll('.floating-element');
+            floatingElements.forEach((el, index) => {
+                el.style.animationDelay = `${index * 2}s`;
+            });
+            
+            // Scroll ke konten saat indikator diklik
+            document.querySelector('.scroll-indicator').addEventListener('click', function() {
+                document.querySelector('.content-section').scrollIntoView({ 
+                    behavior: 'smooth' 
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Inspeksi Sanitasi Hotel Berbintang</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --sky: #6EC6FF;
+            --green: #0b96e7;
+            --bg1: #569df4;
+            --bg2: #dbffef;
+            --card: #ffffffcc;
+            --text: #0e0f0f;
+            --accent: #194fe6;
+        }
+        
+        * {
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui;
+        }
+        
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, var(--bg1), var(--green));
+            color: var(--text);
+        }
+        
+        /* COVER */
+        #cover {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--bg1), var(--green));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            animation: fadeIn 1.5s ease;
+        }
+        
+        .cover-title {
+            font-size: 48px;
+            font-weight: 800;
+            text-shadow: 0 4px 14px #0004;
+            animation: up 1.4s ease;
+        }
+        
+        .cover-sub {
+            font-size: 22px;
+            margin-top: 8px;
+            opacity: .9;
+            animation: up 1.6s ease;
+        }
+        
+        .cover-names {
+            margin-top: 25px;
+            font-size: 18px;
+            line-height: 30px;
+            animation: fadeIn 2s ease;
+        }
+        
+        .cover-btn {
+            margin-top: 35px;
+            background: #f7fff7;
+            color: #003045;
+            font-weight: 700;
+            padding: 14px 28px;
+            border-radius: 14px;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            box-shadow: 0 4px 12px #0004;
+            transition: .3s;
+        }
+        
+        .cover-btn:hover {
+            transform: translateY(-4px);
+            background: #f7fff7;
+        }
+        
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        
+        @keyframes up {
+            0% { transform: translateY(40px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        
+        /* FORM GENERAL */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+        
+        .card {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 16px;
+            backdrop-filter: blur(8px);
+            margin-bottom: 18px;
+            box-shadow: 0 8px 20px #0002;
+            animation: cardFade .8s ease;
+        }
+        
+        @keyframes cardFade {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .section-title h2 {
+            margin: 0;
+            color: var(--accent);
+        }
+        
+        .badge {
+            background: var(--green);
+            color: white;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+        
+        .item {
+            background: #96cde5f1;
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: .25s;
+        }
+        
+        .item:hover {
+            transform: translateX(6px);
+            box-shadow: 0 6px 16px #0002;
+        }
+        
+        .item-label {
+            flex: 1;
+            padding-right: 10px;
+        }
+        
+        .radios {
+            display: flex;
+            gap: 14px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        input[type="radio"] {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .input-full {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid #96cbe7;
+            margin-top: 8px;
+            font-size: 15px;
+        }
+        
+        .btn {
+            padding: 14px 24px;
+            background: var(--accent);
+            color: white;
+            border-radius: 12px;
+            border: none;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 14px;
+            transition: .3s;
+        }
+        
+        .btn:hover {
+            background: #aad4f0;
+            transform: translateY(-3px);
+        }
+        
+        /* PROGRESS */
+        .progress-wrap {
+            height: 26px;
+            width: 100%;
+            background: #d9fff0;
+            border-radius: 14px;
+            overflow: hidden;
+            margin-top: 14px;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--sky), var(--green));
+            transition: width 1.3s ease;
+        }
+        
+        .stats {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+        
+        .stat {
+            background: rgb(158, 201, 239);
+            padding: 12px;
+            border-radius: 10px;
+            min-width: 180px;
+            box-shadow: 0 4px 12px #0001;
+            color: white;
+        }
+        
+        .results {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            margin-top: 20px;
+            display: none;
+            animation: fadeIn 1s ease;
+            color: #080808;
+        }
+        
+        .var-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+        }
+        
+        .small {
+            font-size: 13px;
+            color: #5b6b72;
+        }
+        
+        .icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #ffffff, #f0fff5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 18px rgba(3, 136, 237, 0.06);
+            margin-right: 12px;
+        }
+        
+        .row {
+            display: flex;
+            align-items: center;
+        }
+        
+        /* Responsive */
+        @media (max-width: 900px) {
+            .cover-title { font-size: 30px; }
+            .cover-names { font-size: 14px; }
+            .container { padding: 0 12px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cover Section -->
+    <div id="cover">
+        <div class="cover-title">PENILAIAN INSPEKSI HOTEL BERBINTANG</div>
+        <div class="cover-sub">OLEH KELOMPOK 3</div>
+        <div class="cover-names">
+            1. ELISA ASSA <br>
+            2. FAUZI HIDAYAT <br>
+            3. MUH. FATHUR RAHMAN <br>
+            4. PUTRI RAHMADANI <br>
+            5. RUGIYA RENGEN <br>
+            6. SRI WIDIA <br>
+        </div>
+        <button class="cover-btn" onclick="document.getElementById('formSection').scrollIntoView({behavior:'smooth'})">Mulai Penilaian</button>
+    </div>
+
+    <!-- Form Section -->
+    <div id="formSection" class="container">
+        <div class="header">
+            <h1 style="color:var(--accent);text-align:center;">FORMULIR INSPEKSI SANITASI HOTEL BERBINTANG</h1>
+            <p style="text-align:center;opacity:.8;"></p>
+        </div>
+
+        <!-- IDENTITAS HOTEL -->
+        <div class="card">
+            <div class="section-title">
+                <h2>Identitas Hotel</h2>
+                <span class="badge">Wajib</span>
+            </div>
+            <input class="input-full" placeholder="Nama Hotel" />
+            <input class="input-full" placeholder="Alamat & No. Telepon" />
+            <input class="input-full" placeholder="Nama Pimpinan / Penanggung Jawab" />
+            <input class="input-full" placeholder="Jumlah Karyawan" />
+            <input class="input-full" placeholder="Nomor Izin Usaha" />
+            <input class="input-full" placeholder="Puskesmas / Kecamatan" />
+            <input class="input-full" placeholder="Nama Pemeriksa / NIP" />
+        </div>
+
+        <!-- I. PERSYARATAN KESEHATAN LINGKUNGAN DAN BANGUNAN -->
+        <section class="card" id="var-I">
+            <div class="section-title">
+                <h2>I. Persyaratan Kesehatan Lingkungan & Bangunan</h2>
+                <span class="badge">A — C</span>
+            </div>
+
+            <h3 class="small">A. UMUM — 1. Lokasi (bobot sub: 4,3,2,1)</h3>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🏙️</div>
+                    <div class="item-label">Terhindar dari pencemaran kimia (nilai 4)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="lokasi_kimia" value="4">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="lokasi_kimia" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🌫️</div>
+                    <div class="item-label">Terhindar dari pencemaran fisika (nilai 3)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="lokasi_fisika" value="3">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="lokasi_fisika" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🦠</div>
+                    <div class="item-label">Terhindar dari pencemaran bakteri (nilai 2)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="lokasi_bakteri" value="2">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="lokasi_bakteri" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🌊</div>
+                    <div class="item-label">Tidak terletak di daerah banjir (nilai 1)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="lokasi_banjir" value="1">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="lokasi_banjir" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="small" style="margin-top:12px">A. UMUM — 2. Lingkungan (4,3,2,1)</h3>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🧹</div>
+                    <div class="item-label">Bersih (nilai 4)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="ling_bersih" value="4">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="ling_bersih" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🐜</div>
+                    <div class="item-label">Tidak memungkinkan bersarang/berkembangbiak serangga & tikus (nilai 3)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="ling_serangga" value="3">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="ling_serangga" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🐾</div>
+                    <div class="item-label">Mencegah masuk & berkembangbiak binatang pengganggu lain (nilai 2)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="ling_binatang" value="2">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="ling_binatang" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🔒</div>
+                    <div class="item-label">Berpagar kuat (nilai 1)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="ling_pagar" value="1">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="ling_pagar" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="small" style="margin-top:12px">A. UMUM — 3. Bangunan (5,5)</h3>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🏗️</div>
+                    <div class="item-label">Kokoh / kuat (nilai 5)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="bang_kokoh" value="5">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="bang_kokoh" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🐭</div>
+                    <div class="item-label">Tidak memungkinkan tempat bersarang/berkembangbiak serangga dan tikus (nilai 5)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="bang_serangga" value="5">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="bang_serangga" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="small" style="margin-top:12px">B. PENGGUNAAN RUANG — 1. Pembagian ruang (nilai max 10)</h3>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">📐</div>
+                    <div class="item-label">Dipergunakan sesuai fungsinya (nilai 10)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="pembagian_ruang" value="10">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="pembagian_ruang" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="small" style="margin-top:12px">C. KONSTRUKSI — 1. Lantai (4,3,2,2)</h3>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🧱</div>
+                    <div class="item-label">Bersih (4)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="lantai_bersih" value="4">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="lantai_bersih" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🔧</div>
+                    <div class="item-label">Bahan kuat, kedap air, permukaan rata (3)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="lantai_bahan" value="3">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="lantai_bahan" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">⚠️</div>
+                    <div class="item-label">Tidak licin (2)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="lantai_tidaklicin" value="2">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="lantai_tidaklicin" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🌊</div>
+                    <div class="item-label">Kontak air tidak memungkinkan genangan (2)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="lantai_genang" value="2">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="lantai_genang" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="small" style="margin-top:12px">C. KONSTRUKSI — 2. Dinding (4,3,2)</h3>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🧼</div>
+                    <div class="item-label">Bersih (4)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="dinding_bersih" value="4">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="dinding_bersih" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">💧</div>
+                    <div class="item-label">Permukaan kedap air bila kontak air (3)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="dinding_kedap" value="3">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="dinding_kedap" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🧽</div>
+                    <div class="item-label">Permukaan mudah dibersihkan (2)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="dinding_mudah" value="2">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="dinding_mudah" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- II. PERSYARATAN KAMAR / RUANG -->
+        <section class="card" id="var-II">
+            <div class="section-title">
+                <h2>II. Persyaratan Kesehatan Kamar / Ruang</h2>
+                <span class="badge">Kamar & Gudang</span>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🧺</div>
+                    <div class="item-label">Ruang cuci bersih (nilai 4)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="ruangcuci_bersih" value="4">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="ruangcuci_bersih" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🚿</div>
+                    <div class="item-label">Ruang cuci tidak tercampur antara bersih & kotor (nilai 3)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="ruangcuci_pisah" value="3">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="ruangcuci_pisah" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🛏️</div>
+                    <div class="item-label">Kamar tidur bersih (4)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="kt_bersih" value="4">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="kt_bersih" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">💨</div>
+                    <div class="item-label">Udara ruang segar (3)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="kt_udara" value="3">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="kt_udara" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🚪</div>
+                    <div class="item-label">Tersedia lemari tertutup (3)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="kt_lemari" value="3">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="kt_lemari" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">📦</div>
+                    <div class="item-label">Gudang bersih (3)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="gudang_bersih" value="3">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="gudang_bersih" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🥫</div>
+                    <div class="item-label">Gudang bahan makanan terpisah (3)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="gudang_pisah" value="3">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="gudang_pisah" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- III. FASILITAS SANITASI -->
+        <section class="card" id="var-III">
+            <div class="section-title">
+                <h2>III. Persyaratan Kesehatan Fasilitas Sanitasi</h2>
+                <span class="badge">Air, Limbah, Toilet</span>
+            </div>
+
+            <h3 class="small">1. Kualitas Air (4,3,2,1)</h3>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">💧</div>
+                    <div class="item-label">Memenuhi syarat fisik (4)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="air_fisik" value="4">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="air_fisik" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">⚗️</div>
+                    <div class="item-label">Memenuhi syarat kimia (3)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="air_kimia" value="3">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="air_kimia" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🧫</div>
+                    <div class="item-label">Memenuhi syarat bakteriologis (2)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="air_bakt" value="2">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="air_bakt" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">☢️</div>
+                    <div class="item-label">Memenuhi syarat radioaktivitas (1)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="air_radio" value="1">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="air_radio" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="small" style="margin-top:10px">2. Kuantitas Air (4,6,2,1,6,2,1)</h3>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🥤</div>
+                    <div class="item-label">Air minum sesuai L/hr/tempat tidur (4)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="air_minum" value="4">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="air_minum" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🔄</div>
+                    <div class="item-label">Air tersedia setiap tempat kegiatan secara berkesinambungan (6)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="air_kontinu" value="6">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="air_kontinu" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🚰</div>
+                    <div class="item-label">Distribusi menggunakan sistem perpipaan (2)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="air_pipe" value="2">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="air_pipe" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🔒</div>
+                    <div class="item-label">Terhindar dari cemaran silang (1)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="air_cross" value="1">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="air_cross" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="small" style="margin-top:10px">3. Pembuangan Air Limbah (3,3)</h3>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🏭</div>
+                    <div class="item-label">Memiliki sarana pengolahan air limbah (3)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="limbah_sarana" value="3">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="limbah_sarana" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🟢</div>
+                    <div class="item-label">Air limbah mengalir dengan lancar (3)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="limbah_lancar" value="3">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="limbah_lancar" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="small" style="margin-top:10px">4. Toilet Umum (4,3,2)</h3>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🚻</div>
+                    <div class="item-label">Bersih dan tidak berbau (4)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="toilet_bersih" value="4">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="toilet_bersih" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">📍</div>
+                    <div class="item-label">Letak tidak berhubungan langsung dengan dapur/kamar tidur (3)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="toilet_lokasi" value="3">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="toilet_lokasi" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🛡️</div>
+                    <div class="item-label">Lantai kedap air & tidak licin (2)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="toilet_lantai" value="2">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="toilet_lantai" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="small" style="margin-top:10px">5. Kamar Mandi & Jamban Penghuni (4,3,2,1)</h3>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🚿</div>
+                    <div class="item-label">Bersih & tidak berbau (4)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="km_bersih" value="4">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="km_bersih" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">📏</div>
+                    <div class="item-label">Letak tidak berhubungan langsung dengan dapur (3)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="km_lokasi" value="3">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="km_lokasi" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🛁</div>
+                    <div class="item-label">Perbandingan jumlah kamar dengan tempat tidur (2)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="km_perbandingan" value="2">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="km_perbandingan" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🧽</div>
+                    <div class="item-label">Lantai kedap air & mudah dibersihkan (1)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="km_lantai" value="1">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="km_lantai" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="small" style="margin-top:10px">6. Pengolahan Sampah</h3>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🗑️</div>
+                    <div class="item-label">Tempat sampah terbuat bahan kuat & kedap air (1)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="sampah_tempat" value="1">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="sampah_tempat" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">♻️</div>
+                    <div class="item-label">Ketersediaan tempat sampah sementara & mudah dijangkau (1)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="sampah_smentara" value="1">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="sampah_smentara" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IV. KARYAWAN -->
+        <section class="card" id="var-IV">
+            <div class="section-title">
+                <h2>IV. Karyawan</h2>
+                <span class="badge">Pakaian & SK</span>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">👕</div>
+                    <div class="item-label">Karyawan dilengkapi pakaian kerja — bersih (4)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="kar_pakaian_bersih" value="4">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="kar_pakaian_bersih" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">✅</div>
+                    <div class="item-label">Dipakai pada saat bekerja (3)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="kar_pakaian_pakai" value="3">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="kar_pakaian_pakai" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="small" style="margin-top:10px">Surat Keterangan Sehat (pilih rentang sesuai modul)</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+                <label class="small"><input type="radio" name="kar_sk" value="10"> 80–100% (10)</label>
+                <label class="small"><input type="radio" name="kar_sk" value="8"> 60–79% (8)</label>
+                <label class="small"><input type="radio" name="kar_sk" value="6"> 40–59% (6)</label>
+                <label class="small"><input type="radio" name="kar_sk" value="4"> 20–39% (4)</label>
+                <label class="small"><input type="radio" name="kar_sk" value="2"> 1–19% (2)</label>
+                <label class="small"><input type="radio" name="kar_sk" value="0" checked> 0% (0)</label>
+            </div>
+
+            <div class="item" style="margin-top:12px">
+                <div class="row">
+                    <div class="icon">🧼</div>
+                    <div class="item-label">Personal hygiene (setiap karyawan cuci tangan, jaga kebersihan) (nilai 7)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="kar_ph" value="7">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="kar_ph" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- V. PELAYANAN MAKANAN DAN MINUMAN -->
+        <section class="card" id="var-V">
+            <div class="section-title">
+                <h2>V. Pelayanan Makanan & Minuman</h2>
+                <span class="badge">Dapur & Peralatan</span>
+            </div>
+
+            <h3 class="small">1. Dapur</h3>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🔪</div>
+                    <div class="item-label">Tersedia area pencucian, penyimpanan, pengolahan, persiapan, administrasi (nilai 2)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="dapur_f1" value="2">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="dapur_f1" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">📏</div>
+                    <div class="item-label">Luas dapur memenuhi syarat minimal (2)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="dapur_luas" value="2">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="dapur_luas" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">💨</div>
+                    <div class="item-label">Dilengkapi alat pengeluaran udara panas/bau (2)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="dapur_vent" value="2">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="dapur_vent" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🛡️</div>
+                    <div class="item-label">Dilengkapi sungkup asap (2)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="dapur_sungkup" value="2">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="dapur_sungkup" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="small" style="margin-top:10px">2. Ruang Makan (3,3,2,2)</h3>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🍽️</div>
+                    <div class="item-label">Perlengkapan ruang makan selalu bersih (3)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="rm_bersih" value="3">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="rm_bersih" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">📐</div>
+                    <div class="item-label">Ukuran ruang memadai (min 0.85 m2/kursi) (3)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="rm_ukuran" value="3">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="rm_ukuran" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🛡️</div>
+                    <div class="item-label">Tempat peragaan makanan aman dari cemaran (2)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="rm_peragaan" value="2">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="rm_peragaan" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🚰</div>
+                    <div class="item-label">Tersedia fasilitas cuci tangan (2)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="rm_cucitangan" value="2">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="rm_cucitangan" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="small" style="margin-top:10px">3. Bahan Makanan & Makanan Jadi (3,3,2)</h3>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🥬</div>
+                    <div class="item-label">Kondisi bahan makanan baik (3)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="bm_bahan" value="3">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="bm_bahan" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🍛</div>
+                    <div class="item-label">Kondisi makanan jadi baik (3)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="bm_makanan" value="3">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="bm_makanan" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🌡️</div>
+                    <div class="item-label">Suhu penyimpanan & penyajian memenuhi syarat (2)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="bm_suhu" value="2">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="bm_suhu" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="small" style="margin-top:10px">4. Peralatan & Perlengkapan (4,3,3)</h3>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🧽</div>
+                    <div class="item-label">Sebelum dipergunakan dalam keadaan bersih (4)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="alat_bersih" value="4">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="alat_bersih" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">🔩</div>
+                    <div class="item-label">Tahan karat & tidak mengandung logam beracun (3)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="alat_tahan" value="3">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="alat_tahan" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item">
+                <div class="row">
+                    <div class="icon">✅</div>
+                    <div class="item-label">Utuh, tidak retak & tidak menjadi tempat berkembang biak kuman (3)</div>
+                </div>
+                <div class="radios">
+                    <div class="radio-option">
+                        <input type="radio" name="alat_utuh" value="3">
+                        <span>Ya</span>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="alat_utuh" value="0" checked>
+                        <span>Tidak</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="small" style="margin-top:12px">TOTAL BOBOT untuk formulir HOTEL BERBINTANG : <strong>116</strong></div>
+        </section>
+
+        <!-- ACTION -->
+        <div style="text-align:center;margin:12px 0 6px">
+            <button id="calc" class="btn">Hitung Skor & Animasi</button>
+        </div>
+
+        <!-- PROGRESS & RESULT -->
+        <section class="card">
+            <div class="section-title">
+                <h2>Progress & Skor</h2>
+                <div class="small">Animasi visual saat menghitung</div>
+            </div>
+            <div class="progress-wrap">
+                <div id="bar" class="progress-bar"></div>
+            </div>
+            <div class="stats">
+                <div class="stat">Total Bobot Maksimal: <div id="maxTotal">0</div></div>
+                <div class="stat">Skor Diperoleh: <div id="scoreGot">0</div></div>
+                <div class="stat">Persentase: <div id="pct">0%</div></div>
+                <div class="stat">Kategori: <div id="cat">-</div></div>
+            </div>
+            <div id="varsSummary"></div>
+            <div id="results" class="results"></div>
+        </section>
+
+        <div style="text-align:center;margin-top:8px;color:#5b6b72">KELOMPOK 3</div>
+    </div>
+
+    <script>
+        function collectRadioGroups(){
+            const radios = Array.from(document.querySelectorAll('input[type="radio"]'));
+            const groups = {};
+            radios.forEach(r => {
+                if(!r.name) return;
+                if(!groups[r.name]) groups[r.name] = {options:[], selected:null};
+                const v = Number(r.value||0);
+                groups[r.name].options.push(v);
+                if(r.checked) groups[r.name].selected = v;
+            });
+            Object.keys(groups).forEach(k=>{ if(groups[k].selected===null){ const el = document.querySelector('input[type="radio"][name="'+k+'"]:checked'); groups[k].selected = el?Number(el.value):0 }});
+            return groups;
+        }
+
+        function computeTotals(groups){
+            const mapping = { I:['lokasi_','ling_','bang_','pembagian_ruang','lantai_','dinding_'], II:['ruangcuci_','kt_','gudang_'], III:['air_','limbah_','toilet_','km_','sampah_'], IV:['kar_'], V:['dapur_','rm_','bm_','alat_'] };
+            let totalMax=0, obtained=0;
+            const varTotals={I:{got:0,max:0},II:{got:0,max:0},III:{got:0,max:0},IV:{got:0,max:0},V:{got:0,max:0}};
+            const details = [];
+            for(const [name,g] of Object.entries(groups)){
+                const max = Math.max(...g.options);
+                const sel = Number(g.selected||0);
+                totalMax += max; obtained += sel;
+                let assigned='III';
+                for(const v of Object.keys(mapping)){ if(mapping[v].some(pref=>name.startsWith(pref))){ assigned=v; break; }}
+                varTotals[assigned].got += sel; varTotals[assigned].max += max;
+                details.push({name,sel,max,var:assigned});
+            }
+            return {totalMax,obtained,varTotals,details};
+        }
+
+        function animate(el,start,end,suffix='',duration=900){ 
+            const range=end-start; 
+            let startTime=null; 
+            function step(ts){ 
+                if(!startTime) startTime=ts; 
+                const progress=Math.min((ts-startTime)/duration,1); 
+                const val=Math.round(start+range*progress); 
+                el.innerText = val + suffix; 
+                if(progress<1) requestAnimationFrame(step); 
+            } 
+            requestAnimationFrame(step); 
+        }
+
+        function pretty(n){ 
+            return n.split('_').map(w=> w.charAt(0).toUpperCase()+w.slice(1)).join(' '); 
+        }
+
+        document.getElementById('calc').addEventListener('click',()=>{
+            const groups = collectRadioGroups();
+            const {totalMax,obtained,varTotals,details} = computeTotals(groups);
+            if(totalMax===0){ 
+                alert('Form belum terisi atau tidak terdeteksi. Pastikan ada input radio untuk setiap item.'); 
+                return; 
+            }
+            const pct = Math.round((obtained/totalMax)*100);
+            const category = (pct>=75)?'Laik Sehat (Lulus ≥ 75%)':'Tidak Laik (Perlu Perbaikan)';
+            document.getElementById('bar').style.width = '0%';
+            setTimeout(()=>{ document.getElementById('bar').style.width = pct + '%'; },80);
+            animate(document.getElementById('maxTotal'),0,totalMax,'');
+            animate(document.getElementById('scoreGot'),0,obtained,'');
+            animate(document.getElementById('pct'),0,pct,'%');
+            document.getElementById('cat').innerText = category;
+
+            let vs = '<h4 style="margin-top:12px">Skor Per Variabel</h4>';
+            const namesMap = {I:'Persyaratan Lingkungan & Bangunan',II:'Kamar/Ruang',III:'Fasilitas Sanitasi',IV:'Karyawan',V:'Pelayanan Makanan'};
+            for(const v of ['I','II','III','IV','V']){
+                const got = varTotals[v].got||0; 
+                const max = varTotals[v].max||0; 
+                const per = max?Math.round((got/max)*100):0;
+                vs += `<div class="var-row"><div>${v} — ${namesMap[v]}</div><div><strong>${got} / ${max}</strong> (${per}%)</div></div>`;
+            }
+            document.getElementById('varsSummary').innerHTML = vs;
+
+            let html = `<h3>Hasil Akhir</h3><p><strong>Total Bobot Maksimal:</strong> ${totalMax}</p><p><strong>Skor Diperoleh:</strong> ${obtained}</p><p><strong>Persentase:</strong> ${pct}%</p><p><strong>Kategori:</strong> ${category}</p>`;
+            html += '<hr><h4>Detail item (terpenuhi / maksimal)</h4><ul>';
+            details.forEach(d=> html += `<li>${pretty(d.name)} — ${d.sel} / ${d.max} <small>(${d.var})</small></li>`);
+            html += '</ul>';
+            html += '<hr><h4>Rekomendasi Upaya Perbaikan</h4><ul>';
+            if(pct>=85) html += '<li>Pertahankan standar kebersihan & lakukan audit rutin.</li>';
+            else if(pct>=60) html += '<li>Perbaikan ringan: fokus area skor rendah (toilet, dapur, air).</li>';
+            else html += '<li>Perbaikan menyeluruh: sanitasi dapur, pengolahan limbah, pengelolaan air, pelatihan karyawan.</li>';
+            html += '<li>Target minimal variabel menurut modul (hotel berbintang): I ≥ 70%, II ≥ 70%, III ≥ 80%, IV ≥ 70%, V ≥ 75%.</li>';
+            html += '</ul>';
+
+            const res = document.getElementById('results'); 
+            res.innerHTML = html; 
+            res.style.display = 'block'; 
+            res.scrollIntoView({behavior:'smooth'});
+        });
+    </script>
+</body>
+</html>
